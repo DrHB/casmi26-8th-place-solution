@@ -36,23 +36,15 @@ spectrum ─┬─> FormulaMS + ScratchEncoder ─> known shortlist (library + 9
 | Compare | [`specset.py`](casmi26/specset.py) | `specset.pt` | 0.81M | ~3 |
 | Finalize | [`joint_tier.py`](casmi26/joint_tier.py) | `joint_tier.json` | – | ~5 |
 
-The six lean checkpoints (`577 MB` total) live in [`drhabib/casmi26-lean-checkpoints`](https://www.kaggle.com/datasets/drhabib/casmi26-lean-checkpoints) *(private for now)*: `formulams.pt` (`73 MB`), `spec_encoder.pt` (`165 MB`), `spec2mol.pt` (`271 MB`), `pathdag.pt` (`65 MB`), `specset.pt` (`1.6 MB`), and `joint_tier.json` (`1.7 KB`). A standalone 1-model-per-step submission has not been run on Kaggle separately; all measured Private LB scores below come from the full ensemble and its stage ablations.
+The six lean checkpoints (`577 MB` total) live in [`drhabib/casmi26-lean-checkpoints`](https://www.kaggle.com/datasets/drhabib/casmi26-lean-checkpoints) *(private for now)*: `formulams.pt` (`73 MB`), `spec_encoder.pt` (`165 MB`), `spec2mol.pt` (`271 MB`), `pathdag.pt` (`65 MB`), `specset.pt` (`1.6 MB`), and `joint_tier.json` (`1.7 KB`). A standalone 1-model-per-step submission was not run on Kaggle separately; the `0.453` Private LB score comes from the full ensemble below.
 
-## Full 8th-place ensemble & scores (`ensemble/`)
+## Full 8th-place ensemble (`ensemble/`)
 
-Full notebooks, exact 19-dataset manifests, and runtime modules live in [`ensemble/`](ensemble/README.md). Compared with the lean pipeline, the competition submission ensembles multiple folds/seeds per stage and adds `GLACIER-IsoCL`, `ICEBERG-IsoCL`, `DreaMS` cross-modal aligners, `SubFormDuel`, and a 12-model `SpecSet` + `JointTier`.
+For exact competition reproduction (**0.453** private / **0.506** public MRR@25, ~7.5h offline on one T4 GPU), the frozen notebooks, configs, and runtime modules live in [`ensemble/`](ensemble/README.md) (multi-fold/multi-seed ensembles plus `GLACIER-IsoCL`, `ICEBERG-IsoCL`, `DreaMS` aligners, and `SubFormDuel`).
 
-Measured offline submissions on Kaggle's hidden test set (`MRR@25`, no popularity features):
-
-| Submission / Kaggle kernel *(private until release)* | What ran | Public | Private |
-|---|---|---:|---:|
-| [`drhabib/casmi-pm-ablate-align-only`](https://www.kaggle.com/code/drhabib/casmi-pm-ablate-align-only) | Cross-modal aligners only, no new molecules | 0.375 | 0.323 |
-| [`drhabib/casmi-pm-ablate-scratch-only`](https://www.kaggle.com/code/drhabib/casmi-pm-ablate-scratch-only) | From-scratch models only (no DreaMS, GLACIER, or ICEBERG weights) | 0.404 | 0.358 |
-| [`drhabib/casmi-pm-ablate-phys-only`](https://www.kaggle.com/code/drhabib/casmi-pm-ablate-phys-only) | Forward simulators only, no new molecules | 0.401 | 0.365 |
-| [`drhabib/casmi-pm-ablate-u2-only`](https://www.kaggle.com/code/drhabib/casmi-pm-ablate-u2-only) | + `SpecSet` and blending, no new molecules | 0.489 | 0.442 |
-| [`drhabib/casmi-v21-fortress`](https://www.kaggle.com/code/drhabib/casmi-v21-fortress) | Full ensemble, Rank 1 locked to known catalogue (Pick A) | 0.506 | 0.451 |
-| [**`drhabib/casmi-v21-apex`**](https://www.kaggle.com/code/drhabib/casmi-v21-apex) | **Full ensemble with `JointTier` — 8th place, solo gold (Pick B)** | **0.506** | **0.453** |
-| [`drhabib/casmi-probe-c3-v20`](https://www.kaggle.com/code/drhabib/casmi-probe-c3-v20) | Novel-molecule decoder only | 0.045 | 0.059 |
+- Code & notebooks: [`ensemble/`](ensemble/) ([`casmi-v21-apex.ipynb`](ensemble/casmi-v21-apex.ipynb), [`casmi-v21-fortress.ipynb`](ensemble/casmi-v21-fortress.ipynb), [`runtime/`](ensemble/runtime/))
+- Kaggle kernels *(private until release)*: [`drhabib/casmi-v21-apex`](https://www.kaggle.com/code/drhabib/casmi-v21-apex) (**0.453** private / **0.506** public) · [`drhabib/casmi-v21-fortress`](https://www.kaggle.com/code/drhabib/casmi-v21-fortress) (**0.451** private / **0.506** public)
+- Kaggle datasets *(private until release)*: [`drhabib/casmi-fm-v21-flagship`](https://www.kaggle.com/datasets/drhabib/casmi-fm-v21-flagship) + 18 mounted base/model datasets listed in [`ensemble/README.md`](ensemble/README.md)
 
 ## Install and smoke check
 
