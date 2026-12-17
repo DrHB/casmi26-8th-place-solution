@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="Finding unknown molecules from how they shatter" width="100%">
-
 # CASMI 2026: 8th Place Solution (Solo Gold)
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-8th%20of%207%2C424%20(Solo%20Gold)-20BEFF?style=for-the-badge&logo=kaggle)](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra)
