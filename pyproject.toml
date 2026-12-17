@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "casmi26"
 version = "0.1.0"
-description = "Lean 8th-place solo-gold solution for Kaggle CASMI 2026"
+description = "8th-place (solo gold) solution for Kaggle CASMI 2026: molecule identification from tandem mass spectra"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
