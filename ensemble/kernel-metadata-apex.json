@@ -1,0 +1,39 @@
+{
+  "id": "drhabib/casmi-v21-apex",
+  "title": "casmi-v21-apex",
+  "code_file": "casmi-v21-apex.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "machine_shape": "NvidiaTeslaT4",
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "dataset_sources": [
+    "drhabib/casmi-fm-jointfull-v1",
+    "drhabib/casmi-fm-e1rr-v1",
+    "drhabib/casmi-fm-full1w-v1",
+    "drhabib/casmi-fm-genrr-v1",
+    "drhabib/casmi-fm-pkg-r6union",
+    "drhabib/casmi-fm-pop-v1",
+    "drhabib/casmi-fm-a0k150/1",
+    "drhabib/casmi-fm-rebuild-delta/1",
+    "drhabib/casmi-fm-boost-v5/1",
+    "drhabib/casmi-fm-frontier-v1/8",
+    "drhabib/casmi-fm-v10/1",
+    "drhabib/casmi-fm-probe-c3-v11a/1",
+    "drhabib/casmi-fm-v10-1-surgical/2",
+    "drhabib/casmi-fm-probe-c3-v11b/1",
+    "drhabib/casmi-fm-probe-c3-v12/1",
+    "drhabib/casmi-fm-c3-v13/1",
+    "drhabib/casmi-fm-c3-v14/2",
+    "drhabib/casmi-fm-w11-models/2",
+    "drhabib/casmi-fm-v21-flagship/1"
+  ],
+  "kernel_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f"
+}
