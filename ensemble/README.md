@@ -14,13 +14,13 @@ While [`casmi26/`](../casmi26/) keeps one model per step for readability, the co
 | [`kernel-metadata-fortress.json`](kernel-metadata-fortress.json) | Kaggle kernel config and pinned 19 dataset mounts (`fortress`) |
 | [`runtime/`](runtime/) | Exact Python runtime modules packaged inside `drhabib/casmi-fm-v21-flagship` (`v21_round.py`, `v21_c3_rt.py`, `v21_rt.py`, `sitecustomize.py`) |
 
-## Kaggle kernels *(private until release)*
+## Kaggle kernels
 
 - Final pick (`0.453` private / `0.506` public): [`drhabib/casmi-v21-apex`](https://www.kaggle.com/code/drhabib/casmi-v21-apex)
 - Catalogue-locked pick (`0.451` private / `0.506` public): [`drhabib/casmi-v21-fortress`](https://www.kaggle.com/code/drhabib/casmi-v21-fortress)
 - Novel-molecule-only probe (`0.059` private / `0.045` public): [`drhabib/casmi-probe-c3-v20`](https://www.kaggle.com/code/drhabib/casmi-probe-c3-v20)
 
-## Mounted Kaggle datasets (`19` total, *private until release*)
+## Mounted Kaggle datasets (`19` total)
 
 These are the exact datasets mounted in [`kernel-metadata-apex.json`](kernel-metadata-apex.json) for offline execution:
 

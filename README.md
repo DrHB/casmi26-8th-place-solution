@@ -19,8 +19,8 @@
 
 This repository contains two parts of my 8th-place solution (out of 7,424 teams, solo gold, **0.453** private MRR@25) to Enveda's [CASMI 2026 competition](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra) on Kaggle:
 
-1. **Lean pipeline ([`casmi26/`](casmi26/))** — one model per step (~60–75 minutes estimated on one T4 GPU), matching the walkthrough in the [blog post](https://drhb.github.io/blog/posts/casmi-2026/), with checkpoints in [`drhabib/casmi26-lean-checkpoints`](https://www.kaggle.com/datasets/drhabib/casmi26-lean-checkpoints) *(private for now)*.
-2. **Full 8th-place ensemble ([`ensemble/`](ensemble/))** — the exact multi-fold / multi-seed Kaggle submission (`casmi-v21-apex`, ~7.5h on one T4 GPU) that produced **0.453** private / **0.506** public MRR@25, including the frozen notebooks, runtime modules, and links to all mounted Kaggle kernels and datasets *(private until release)*.
+1. **Lean pipeline ([`casmi26/`](casmi26/))** — one model per step (~60–75 minutes estimated on one T4 GPU), matching the walkthrough in the [blog post](https://drhb.github.io/blog/posts/casmi-2026/), with checkpoints in [`drhabib/casmi26-lean-checkpoints`](https://www.kaggle.com/datasets/drhabib/casmi26-lean-checkpoints).
+2. **Full 8th-place ensemble ([`ensemble/`](ensemble/))** — the exact multi-fold / multi-seed Kaggle submission (`casmi-v21-apex`, ~7.5h on one T4 GPU) that produced **0.453** private / **0.506** public MRR@25, including the frozen notebooks, runtime modules, and links to all mounted Kaggle kernels and datasets.
 
 ## Lean pipeline (`casmi26/`)
 
@@ -38,15 +38,15 @@ spectrum ─┬─> FormulaMS + ScratchEncoder ─> known shortlist (library + 9
 | Compare | [`specset.py`](casmi26/specset.py) | `specset.pt` | 0.81M | ~3 |
 | Finalize | [`joint_tier.py`](casmi26/joint_tier.py) | `joint_tier.json` | – | ~5 |
 
-The six lean checkpoints (`577 MB` total) live in [`drhabib/casmi26-lean-checkpoints`](https://www.kaggle.com/datasets/drhabib/casmi26-lean-checkpoints) *(private for now)*: `formulams.pt` (`73 MB`), `spec_encoder.pt` (`165 MB`), `spec2mol.pt` (`271 MB`), `pathdag.pt` (`65 MB`), `specset.pt` (`1.6 MB`), and `joint_tier.json` (`1.7 KB`). A standalone 1-model-per-step submission was not run on Kaggle separately; the `0.453` Private LB score comes from the full ensemble below. The `PathDAG` fragmentation simulator and `SpecSet` set-arbitrator architectures are studied in detail in the companion [PathDAG](https://github.com/DrHB/PathDAG) ([paper](https://github.com/DrHB/PathDAG/blob/main/paper/PathDAG.pdf)) and [ARBITER-MS](https://github.com/DrHB/ARBITER-MS) ([paper](https://github.com/DrHB/ARBITER-MS/blob/main/paper/ARBITER-MS.pdf)) papers.
+The six lean checkpoints (`577 MB` total) live in [`drhabib/casmi26-lean-checkpoints`](https://www.kaggle.com/datasets/drhabib/casmi26-lean-checkpoints): `formulams.pt` (`73 MB`), `spec_encoder.pt` (`165 MB`), `spec2mol.pt` (`271 MB`), `pathdag.pt` (`65 MB`), `specset.pt` (`1.6 MB`), and `joint_tier.json` (`1.7 KB`). A standalone 1-model-per-step submission was not run on Kaggle separately; the `0.453` Private LB score comes from the full ensemble below. The `PathDAG` fragmentation simulator and `SpecSet` set-arbitrator architectures are studied in detail in the companion [PathDAG](https://github.com/DrHB/PathDAG) ([paper](https://github.com/DrHB/PathDAG/blob/main/paper/PathDAG.pdf)) and [ARBITER-MS](https://github.com/DrHB/ARBITER-MS) ([paper](https://github.com/DrHB/ARBITER-MS/blob/main/paper/ARBITER-MS.pdf)) papers.
 
 ## Full 8th-place ensemble (`ensemble/`)
 
 For exact competition reproduction (**0.453** private / **0.506** public MRR@25, ~7.5h offline on one T4 GPU), the frozen notebooks, configs, and runtime modules live in [`ensemble/`](ensemble/README.md) (multi-fold/multi-seed ensembles plus `GLACIER-IsoCL`, `ICEBERG-IsoCL`, `DreaMS` aligners, and `SubFormDuel`).
 
 - Code & notebooks: [`ensemble/`](ensemble/) ([`casmi-v21-apex.ipynb`](ensemble/casmi-v21-apex.ipynb), [`casmi-v21-fortress.ipynb`](ensemble/casmi-v21-fortress.ipynb), [`runtime/`](ensemble/runtime/))
-- Kaggle kernels *(private until release)*: [`drhabib/casmi-v21-apex`](https://www.kaggle.com/code/drhabib/casmi-v21-apex) (**0.453** private / **0.506** public) · [`drhabib/casmi-v21-fortress`](https://www.kaggle.com/code/drhabib/casmi-v21-fortress) (**0.451** private / **0.506** public)
-- Kaggle datasets *(private until release)*: [`drhabib/casmi-fm-v21-flagship`](https://www.kaggle.com/datasets/drhabib/casmi-fm-v21-flagship) + 18 mounted base/model datasets listed in [`ensemble/README.md`](ensemble/README.md)
+- Kaggle kernels: [`drhabib/casmi-v21-apex`](https://www.kaggle.com/code/drhabib/casmi-v21-apex) (**0.453** private / **0.506** public) · [`drhabib/casmi-v21-fortress`](https://www.kaggle.com/code/drhabib/casmi-v21-fortress) (**0.451** private / **0.506** public)
+- Kaggle datasets: [`drhabib/casmi-fm-v21-flagship`](https://www.kaggle.com/datasets/drhabib/casmi-fm-v21-flagship) + 18 mounted base/model datasets listed in [`ensemble/README.md`](ensemble/README.md)
 
 ## Install and smoke check
 
