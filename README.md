@@ -6,6 +6,8 @@
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-8th%20of%207%2C424%20(Solo%20Gold)-20BEFF?style=for-the-badge&logo=kaggle)](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra)
 [![Blog](https://img.shields.io/badge/Blog-Walkthrough-f08a5d?style=for-the-badge)](https://drhb.github.io/blog/posts/casmi-2026/)
+[![PathDAG Paper](https://img.shields.io/badge/PathDAG-Paper%20(PDF)-B31B1B?style=for-the-badge)](https://github.com/DrHB/PathDAG/blob/main/paper/PathDAG.pdf)
+[![ARBITER-MS Paper](https://img.shields.io/badge/ARBITER--MS-Paper%20(PDF)-B31B1B?style=for-the-badge)](https://github.com/DrHB/ARBITER-MS/blob/main/paper/ARBITER-MS.pdf)
 [![Checkpoints](https://img.shields.io/badge/Kaggle-Lean%20Checkpoints-20BEFF?style=for-the-badge&logo=kaggle)](https://www.kaggle.com/datasets/drhabib/casmi26-lean-checkpoints)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4fd0a0?style=for-the-badge)](LICENSE)
 
@@ -36,7 +38,7 @@ spectrum ─┬─> FormulaMS + ScratchEncoder ─> known shortlist (library + 9
 | Compare | [`specset.py`](casmi26/specset.py) | `specset.pt` | 0.81M | ~3 |
 | Finalize | [`joint_tier.py`](casmi26/joint_tier.py) | `joint_tier.json` | – | ~5 |
 
-The six lean checkpoints (`577 MB` total) live in [`drhabib/casmi26-lean-checkpoints`](https://www.kaggle.com/datasets/drhabib/casmi26-lean-checkpoints) *(private for now)*: `formulams.pt` (`73 MB`), `spec_encoder.pt` (`165 MB`), `spec2mol.pt` (`271 MB`), `pathdag.pt` (`65 MB`), `specset.pt` (`1.6 MB`), and `joint_tier.json` (`1.7 KB`). A standalone 1-model-per-step submission was not run on Kaggle separately; the `0.453` Private LB score comes from the full ensemble below.
+The six lean checkpoints (`577 MB` total) live in [`drhabib/casmi26-lean-checkpoints`](https://www.kaggle.com/datasets/drhabib/casmi26-lean-checkpoints) *(private for now)*: `formulams.pt` (`73 MB`), `spec_encoder.pt` (`165 MB`), `spec2mol.pt` (`271 MB`), `pathdag.pt` (`65 MB`), `specset.pt` (`1.6 MB`), and `joint_tier.json` (`1.7 KB`). A standalone 1-model-per-step submission was not run on Kaggle separately; the `0.453` Private LB score comes from the full ensemble below. The `PathDAG` fragmentation simulator and `SpecSet` set-arbitrator architectures are studied in detail in the companion [PathDAG](https://github.com/DrHB/PathDAG) ([paper](https://github.com/DrHB/PathDAG/blob/main/paper/PathDAG.pdf)) and [ARBITER-MS](https://github.com/DrHB/ARBITER-MS) ([paper](https://github.com/DrHB/ARBITER-MS/blob/main/paper/ARBITER-MS.pdf)) papers.
 
 ## Full 8th-place ensemble (`ensemble/`)
 
@@ -63,7 +65,8 @@ Add `.[chem]` (or install `rdkit`) to run graph featurization and tautomer canon
 - Competition: [Enveda CASMI 2026 on Kaggle](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra)
 - Lean checkpoints: [`drhabib/casmi26-lean-checkpoints`](https://www.kaggle.com/datasets/drhabib/casmi26-lean-checkpoints)
 - Full 8th-place kernel: [`drhabib/casmi-v21-apex`](https://www.kaggle.com/code/drhabib/casmi-v21-apex)
-- Follow-up work: [PathDAG](https://github.com/DrHB/PathDAG) and ARBITER-MS (preprint soon)
+- Follow-up paper — PathDAG: [Code](https://github.com/DrHB/PathDAG) · [Paper (PDF)](https://github.com/DrHB/PathDAG/blob/main/paper/PathDAG.pdf) · [Weights](https://huggingface.co/Asimo/PathDAG)
+- Follow-up paper — ARBITER-MS: [Code](https://github.com/DrHB/ARBITER-MS) · [Paper (PDF)](https://github.com/DrHB/ARBITER-MS/blob/main/paper/ARBITER-MS.pdf) · [Weights](https://huggingface.co/Asimo/ARBITER-MS)
 
 ## Data and license
 

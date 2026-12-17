@@ -2,7 +2,7 @@
 
 This folder holds the frozen Kaggle submission notebooks, kernel metadata, and inference runtime for the full competition ensemble (**0.453** private MRR@25, **0.506** public MRR@25, ~7.5 hours offline on one Kaggle Tesla T4 GPU).
 
-While [`casmi26/`](../casmi26/) keeps one model per step for readability, the competition submissions ensemble multiple folds and seeds across all stages, include `GLACIER-IsoCL` and `ICEBERG-IsoCL` alongside `PathDAG`, run `DreaMS` cross-modal aligners and `SubFormDuel`, and arbitrate candidates with a 12-checkpoint `SpecSet` and `JointTier`.
+While [`casmi26/`](../casmi26/) keeps one model per step for readability, the competition submissions ensemble multiple folds and seeds across all stages, include `GLACIER-IsoCL` and `ICEBERG-IsoCL` alongside [`PathDAG`](https://github.com/DrHB/PathDAG) ([paper](https://github.com/DrHB/PathDAG/blob/main/paper/PathDAG.pdf)), run `DreaMS` cross-modal aligners and `SubFormDuel`, and arbitrate candidates with a 12-checkpoint `SpecSet` ([`ARBITER-MS`](https://github.com/DrHB/ARBITER-MS), [paper](https://github.com/DrHB/ARBITER-MS/blob/main/paper/ARBITER-MS.pdf)) and `JointTier`.
 
 ## Notebooks and runtime
 
